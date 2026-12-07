@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KubeDock | Docker & Kubernetes Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Kube<span>Dock</span></a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#pipeline">Pipeline</a></li>
+                <li><a href="#simulator">K8s Pods</a></li>
+                <li><a href="#team">Team</a></li>
+            </ul>
+            <span class="live-pill"><span class="pulse"></span> Live on Nginx</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="overview">
+        <div class="hero-content">
+            <div class="tags">
+                <span>nginx:alpine</span>
+                <span>Docker Hub</span>
+                <span>Kubernetes (3 Replicas)</span>
+            </div>
+            <h1>Containerized Web App on <span>Docker & Kubernetes</span></h1>
+            <p>
+                A lightweight, production-style static web application packaged into a Docker image,
+                published to Docker Hub, and orchestrated across 3 Kubernetes Pod replicas for high availability.
+            </p>
+            <div class="hero-actions">
+                <a href="#simulator" class="btn btn-primary">Test 3-Pod Cluster</a>
+                <a href="#pipeline" class="btn btn-secondary">Explore Architecture</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pipeline Section -->
+    <section class="section" id="pipeline">
+        <div class="section-header">
+            <h2>Project <span>Workflow</span></h2>
+            <p>How this application goes from local source code to a scaled Kubernetes cluster.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="step-num">01</div>
+                <h3>Web App & Dockerfile</h3>
+                <p>Built with pure HTML, CSS, and JavaScript, then containerized using <code>nginx:alpine</code> to keep the image ultra-lightweight and fast.</p>
+                <ul class="mini-list">
+                    <li>Base Image: nginx:alpine</li>
+                    <li>Exposed Port: 80</li>
+                    <li>Local Container Verified</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="step-num">02</div>
+                <h3>Docker Hub Registry</h3>
+                <p>Tagged and pushed the built Docker image to a public Docker Hub repository so any cluster or machine can pull it instantly.</p>
+                <ul class="mini-list">
+                    <li>Image Tagging (v1)</li>
+                    <li>Public Registry Push</li>
+                    <li>Ready for K8s Pull</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="step-num">03</div>
+                <h3>Kubernetes Deployment</h3>
+                <p>Defined a declarative <code>deployment.yaml</code> manifest that ensures 3 identical Pods are always running and healthy.</p>
+                <ul class="mini-list">
+                    <li>Replicas: 3 Pods</li>
+                    <li>Self-Healing Cluster</li>
+                    <li>Zero-Downtime Ready</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive K8s Simulator Section -->
+    <section class="section alt-bg" id="simulator">
+        <div class="section-header">
+            <h2>Kubernetes <span>3-Replica</span> Visualizer</h2>
+            <p>Interactive simulation showing how traffic is balanced across the 3 running Pods.</p>
+        </div>
+
+        <div class="simulator-box">
+            <div class="sim-controls">
+                <button id="sendTrafficBtn" class="btn btn-primary">Send Request to Cluster</button>
+                <button id="resetSimBtn" class="btn btn-secondary">Reset Counters</button>
+                <span class="total-req">Total Requests: <strong id="totalRequests">0</strong></span>
+            </div>
+
+            <div class="pods-grid">
+                <div class="pod-card" id="pod-1">
+                    <div class="pod-header">
+                        <span class="pod-name">webapp-deploy-7d9f8a-x1</span>
+                        <span class="pod-status">Running</span>
+                    </div>
+                    <p class="pod-meta">Image: <code>nginx:alpine</code> • Port: <code>80</code></p>
+                    <div class="pod-stat">Requests Handled: <strong class="req-count">0</strong></div>
+                </div>
+
+                <div class="pod-card" id="pod-2">
+                    <div class="pod-header">
+                        <span class="pod-name">webapp-deploy-7d9f8a-k4</span>
+                        <span class="pod-status">Running</span>
+                    </div>
+                    <p class="pod-meta">Image: <code>nginx:alpine</code> • Port: <code>80</code></p>
+                    <div class="pod-stat">Requests Handled: <strong class="req-count">0</strong></div>
+                </div>
+
+                <div class="pod-card" id="pod-3">
+                    <div class="pod-header">
+                        <span class="pod-name">webapp-deploy-7d9f8a-m9</span>
+                        <span class="pod-status">Running</span>
+                    </div>
+                    <p class="pod-meta">Image: <code>nginx:alpine</code> • Port: <code>80</code></p>
+                    <div class="pod-stat">Requests Handled: <strong class="req-count">0</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Config Preview Section -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Configuration <span>Files</span></h2>
+            <p>Core DevOps files powering this deployment.</p>
+        </div>
+
+        <div class="code-viewer">
+            <div class="tabs">
+                <button class="tab-btn active" data-target="dockerfile-code">Dockerfile</button>
+                <button class="tab-btn" data-target="k8s-code">deployment.yaml</button>
+            </div>
+
+            <pre id="dockerfile-code" class="code-block active"><code># Lightweight Nginx base image
+FROM nginx:alpine
+
+# Clear default Nginx static files
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy our frontend application files
+COPY . /usr/share/nginx/html
+
+# Document container port
+EXPOSE 80</code></pre>
+
+            <pre id="k8s-code" class="code-block"><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-web-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: devops-web
+  template:
+    metadata:
+      labels:
+        app: devops-web
+    spec:
+      containers:
+        - name: web-container
+          image: &lt;dockerhub-username&gt;/devops-web-app:v1
+          ports:
+            - containerPort: 80</code></pre>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section alt-bg" id="team">
+        <div class="section-header">
+            <h2>Meet The <span>Team</span></h2>
+            <p>Role distribution across Frontend, Docker, and Kubernetes.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="team-card">
+                <div class="avatar">MH</div>
+                <h3>Mohamed Hassanien</h3>
+                <span class="role">Frontend & Dockerfile Engineer</span>
+                <p>Designed the web application, wrote the <code>Dockerfile</code> using <code>nginx:alpine</code>, and verified local container builds.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">OA</div>
+                <h3>Omar Ahmed</h3>
+                <span class="role">Docker Image & Hub Engineer</span>
+                <p>Built and tagged the production Docker image, pushed it to Docker Hub, and verified public image availability.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">AN</div>
+                <h3>Abd_Alrahman Nabil</h3>
+                <span class="role">Kubernetes Deployment Engineer</span>
+                <p>Configured the Kubernetes environment, authored <code>deployment.yaml</code> with 3 replicas, and tested the running Pods.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Docker & Kubernetes University Project • 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
