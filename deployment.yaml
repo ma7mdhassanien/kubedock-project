@@ -19,6 +19,6 @@ spec:
     spec:
       containers:
         - name: my-website-container
-          image: 
+          image: abdalrahmannabil/my-website:latest
           ports:
             - containerPort: 80
