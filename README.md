@@ -30,3 +30,44 @@ kubedock-project/
 ├── deployment.yaml     # Kubernetes Deployment (3 replicas)
 ├── service.yaml        # Kubernetes NodePort Service (port 30080)
 └── README.md           # Project documentation
+```
+
+---
+
+## 1. Run with Docker
+
+### Option A: Pull directly from Docker Hub
+```bash
+docker pull omartheghost/kubedock-project:1.0
+docker run -d -p 8080:80 --name kubedock-container omartheghost/kubedock-project:1.0
+```
+
+### Option B: Build locally
+```bash
+docker build -t kubedock-project:1.0 .
+docker run -d -p 8080:80 --name kubedock-container kubedock-project:1.0
+```
+Open your browser at: `http://localhost:8080`
+
+---
+
+## 2. Deploy on Kubernetes
+
+Apply the Deployment and Service manifests:
+```bash
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+```
+
+Verify that all 3 Pods and the Service are running:
+```bash
+kubectl get pods
+kubectl get svc
+```
+
+Access the application:
+* **Docker Desktop / Local Cluster:** `http://localhost:30080`
+* **Minikube:**
+  ```bash
+  minikube service my-website-service
+  ```
