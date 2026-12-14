@@ -19,6 +19,6 @@ spec:
     spec:
       containers:
         - name: my-website-container
-          image: abdalrahmannabil/my-website:latest
+          image: omartheghost/kubedock-project:1.0
           ports:
             - containerPort: 80
